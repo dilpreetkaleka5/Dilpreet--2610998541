@@ -1,0 +1,93 @@
+/* ==========================================================
+   practical4.css  –  EXTERNAL style sheet
+   Linked from practical4.html using the <link> tag
+   ========================================================== */
+
+/* ---------- ELEMENT selectors (lowest specificity) ---------- */
+body {
+  font-family: Georgia, "Times New Roman", serif;
+  background-color: #f4f7fb;
+  color: #222222;
+  margin: 0;
+  line-height: 1.6;
+}
+
+header {
+  background-color: #12284c;
+  color: #ffffff;
+  padding: 24px 16px;
+  text-align: center;
+}
+
+nav a {
+  color: #bfe0ff;
+  margin: 0 10px;
+  text-decoration: none;
+}
+
+main {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 20px 16px 40px;
+}
+
+h2 {
+  color: #1d4e89;
+  border-bottom: 2px solid #2a7fb8;
+  padding-bottom: 4px;
+}
+
+p {
+  color: #333333;        /* every paragraph is dark grey by default */
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 8px;
+}
+
+footer {
+  background-color: #12284c;
+  color: #dbe7f5;
+  text-align: center;
+  padding: 14px;
+}
+
+footer p {
+  color: #dbe7f5;        /* element selector with a higher specificity than the plain p rule */
+  margin: 0;
+}
+
+/* ---------- CLASS selectors (higher than element) ---------- */
+.demo-box {
+  background-color: #ffffff;
+  border: 1px solid #b8c4d4;
+  border-left: 6px solid #2a7fb8;
+  border-radius: 6px;
+  padding: 12px 16px;
+  margin: 14px 0;
+}
+
+.demo-box .rule {
+  font-family: Consolas, Menlo, monospace;
+  font-size: 0.85rem;
+  color: #555555;
+}
+
+.highlight {
+  background-color: #fff3b0;
+  color: darkgreen;      /* class rule: loses to the ID rule below */
+  padding: 4px 8px;
+}
+
+.note {
+  color: blue;           /* external class rule: overridden by the internal one (same specificity, later in the page) */
+  font-weight: bold;
+}
+
+/* ---------- ID selector (higher than class) ---------- */
+#special {
+  border: 2px dashed #7b2cbf;
+  padding: 8px;
+}

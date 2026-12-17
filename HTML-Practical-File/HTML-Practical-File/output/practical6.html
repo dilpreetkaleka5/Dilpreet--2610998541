@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <!-- Viewport meta tag: required for correct scaling on mobile devices -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Practical 6 – Responsive Navigation Bar with Flexbox and Media Queries</title>
+
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-width: 320px;                 /* the page never gets narrower than 320px */
+      font-family: Arial, Helvetica, sans-serif;
+      background-color: #eef3f9;
+      color: #222;
+      line-height: 1.5;
+    }
+
+    /* ================= NAVIGATION BAR (Flexbox) ================= */
+    .navbar {
+      display: flex;                    /* turns the navbar into a flex container      */
+      justify-content: space-between;   /* logo on the left, links on the right        */
+      align-items: center;              /* centres the items vertically                */
+      flex-wrap: wrap;
+      background-color: #12284c;
+      padding: 12px 24px;
+    }
+
+    .brand {
+      color: #ffffff;
+      font-size: 1.4rem;
+      font-weight: bold;
+      text-decoration: none;
+    }
+
+    .nav-links {
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      gap: 8px;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .nav-links a {
+      display: block;
+      color: #dbe7f5;
+      text-decoration: none;
+      padding: 8px 14px;
+      border-radius: 4px;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active { background-color: #2a7fb8; color: #ffffff; }
+
+    .menu-button {
+      display: none;                    /* hidden on large screens */
+      background: transparent;
+      color: #ffffff;
+      border: 1px solid #ffffff;
+      border-radius: 4px;
+      font-size: 1.3rem;
+      padding: 4px 12px;
+      cursor: pointer;
+    }
+
+    /* ================= PAGE CONTENT ================= */
+    .container {
+      width: 100%;
+      max-width: 1100px;               /* the content never grows wider than 1100px   */
+      min-width: 280px;                /* ... and never shrinks below 280px           */
+      margin: 0 auto;
+      padding: 24px 16px 40px;
+    }
+
+    h1 { color: #12284c; font-size: 1.8rem; margin-top: 0; }
+
+    .status {
+      background-color: #ffffff;
+      border-left: 6px solid #2a7fb8;
+      padding: 12px 16px;
+      border-radius: 4px;
+      margin-bottom: 24px;
+    }
+
+    .cards { display: flex; flex-wrap: wrap; gap: 20px; }
+
+    .card {
+      flex: 1 1 300px;                 /* grow, shrink, and a base width of 300px     */
+      background-color: #ffffff;
+      border: 1px solid #b8c4d4;
+      border-radius: 8px;
+      padding: 18px;
+    }
+
+    .card h2 { margin-top: 0; font-size: 1.2rem; color: #1d4e89; }
+
+    footer { background-color: #12284c; color: #dbe7f5; text-align: center; padding: 14px; }
+
+    /* ================= MEDIA QUERIES ================= */
+
+    /* Tablets and smaller (screen width up to 768px) */
+    @media (max-width: 768px) {
+      .menu-button { display: block; }
+
+      .nav-links {
+        display: none;                 /* links are hidden until the button is pressed */
+        flex-direction: column;        /* stack the links vertically                   */
+        align-items: stretch;
+        width: 100%;
+        margin-top: 10px;
+      }
+
+      .nav-links.open { display: flex; }
+
+      .nav-links a { text-align: center; }
+      .card { flex-basis: 100%; }      /* one card per row */
+      h1 { font-size: 1.4rem; }
+    }
+
+    /* Desktops (screen width of 769px and above) */
+    @media (min-width: 769px) {
+      .card { flex-basis: 30%; }       /* three cards per row */
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="navbar">
+    <a class="brand" href="#">MyWebsite</a>
+    <button class="menu-button" id="menu-button" aria-label="Toggle navigation menu" aria-expanded="false">&#9776;</button>
+    <ul class="nav-links" id="nav-links">
+      <li><a class="active" href="#">Home</a></li>
+      <li><a href="#">About</a></li>
+      <li><a href="#">Services</a></li>
+      <li><a href="#">Portfolio</a></li>
+      <li><a href="#">Contact</a></li>
+    </ul>
+  </nav>
+
+  <main class="container">
+    <h1>Practical 6 – Responsive Navigation Bar with Flexbox and Media Queries</h1>
+
+    <div class="status" id="status">Loading layout information...</div>
+
+    <div class="cards">
+      <section class="card">
+        <h2>Flexbox Navigation</h2>
+        <p><code>justify-content</code> places the logo and the links at opposite ends. <code>align-items</code> keeps them centred vertically.</p>
+      </section>
+      <section class="card">
+        <h2>Media Queries</h2>
+        <p>At 768px and below, the menu becomes a vertical list with a toggle button and the cards stack in one column.</p>
+      </section>
+      <section class="card">
+        <h2>min-width and max-width</h2>
+        <p>The container uses <code>max-width: 1100px</code> and <code>min-width: 280px</code>, so it adapts but never becomes too wide or too narrow.</p>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 Dilpreet Singh &ndash; Resize the browser window to test the responsive layout.</p>
+  </footer>
+
+  <script>
+    var button = document.getElementById("menu-button");
+    var links = document.getElementById("nav-links");
+    var statusBox = document.getElementById("status");
+
+    // Open and close the menu on small screens
+    button.addEventListener("click", function () {
+      var isOpen = links.classList.toggle("open");
+      button.setAttribute("aria-expanded", isOpen);
+    });
+
+    // Tell the user which layout is currently active
+    function updateStatus() {
+      var width = window.innerWidth;
+      var layout = width <= 768 ? "Mobile / Tablet layout (max-width: 768px)" : "Desktop layout (min-width: 769px)";
+      statusBox.textContent = "Current window width: " + width + "px  |  Active layout: " + layout;
+    }
+
+    updateStatus();
+    window.addEventListener("resize", updateStatus);
+  </script>
+</body>
+</html>

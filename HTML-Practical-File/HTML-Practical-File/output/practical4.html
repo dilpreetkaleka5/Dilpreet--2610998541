@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Practical 4 – Internal, External and Inline CSS with Selectors and Specificity</title>
+
+  <!-- 1. EXTERNAL CSS: styles are written in a separate file -->
+  <link rel="stylesheet" href="practical4.css">
+
+  <!-- 2. INTERNAL CSS: styles are written inside the HTML file.
+          It comes AFTER the external link, so when two rules have the same
+          specificity the internal rule wins. -->
+  <style>
+    /* ID selector: used to style one unique element */
+    #main-title {
+      font-size: 1.9rem;
+      letter-spacing: 1px;
+      margin: 0 0 6px;
+    }
+
+    #special {
+      color: purple;        /* ID selector beats the class selector .highlight */
+    }
+
+    .note {
+      color: green;         /* same specificity as the external .note, but later in the page, so it wins */
+    }
+
+    .lead {
+      font-size: 1.1rem;
+      font-style: italic;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1 id="main-title">Practical 4 – Internal, External and Inline CSS with Selectors and Specificity</h1>
+    <nav>
+      <a href="#blog">Blog Post</a>
+      <a href="#precedence">CSS Precedence Demo</a>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- ================= The blog page being styled ================= -->
+    <article id="blog">
+      <h2>My Blog: Why CSS Matters</h2>
+      <img src="images/blog-banner.svg" alt="A browser window displaying the html tag">
+      <p class="lead">HTML gives a page its structure, but CSS gives it its look.</p>
+      <p>
+        With CSS we can change colours, fonts, spacing and layout without touching the
+        content. The same style sheet can be used by many pages, which saves time and keeps
+        a website consistent.
+      </p>
+      <p>
+        <!-- 3. INLINE CSS: written in the style attribute of one element -->
+        <span style="color: #c0392b; font-weight: bold;">This sentence is styled with inline CSS.</span>
+        The rest of this paragraph uses the element selector <code>p</code> from the external style sheet.
+      </p>
+    </article>
+
+    <!-- ================= Specificity and precedence demonstration ================= -->
+    <section id="precedence">
+      <h2>CSS Precedence and Specificity Demonstration</h2>
+      <p>
+        The order of strength is:
+        <strong>inline style &gt; ID selector &gt; class selector &gt; element selector</strong>.
+        When two rules have the same specificity, the one written <em>later</em> wins.
+      </p>
+
+      <div class="demo-box">
+        <p>1. Element selector: this paragraph is styled by <code>p</code> only.</p>
+        <p class="rule">Winning rule: p { color: #333333; } (external CSS)</p>
+      </div>
+
+      <div class="demo-box">
+        <p class="highlight">2. Class selector: this paragraph uses the class <code>highlight</code>, so it has a yellow background and dark green text.</p>
+        <p class="rule">Winning rule: .highlight { color: darkgreen; } (external CSS) beats p { color: #333333; }</p>
+      </div>
+
+      <div class="demo-box">
+        <p id="special" class="highlight">3. ID selector: this paragraph has both a class and an ID. The ID rule makes the text purple.</p>
+        <p class="rule">Winning rule: #special { color: purple; } (internal CSS) beats .highlight { color: darkgreen; }</p>
+      </div>
+
+      <div class="demo-box">
+        <p id="special-inline" class="highlight" style="color: crimson;">4. Inline style: this paragraph has a class and an inline style. The inline style makes the text crimson.</p>
+        <p class="rule">Winning rule: style="color: crimson;" (inline CSS) beats both class and ID rules.</p>
+      </div>
+
+      <div class="demo-box">
+        <p class="note">5. Same specificity: the external CSS sets <code>.note</code> to blue and the internal CSS sets it to green. This text is green because the internal style comes later.</p>
+        <p class="rule">Winning rule: .note { color: green; } (internal CSS, written after the external link)</p>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <p>&copy; 2026 Dilpreet Singh</p>
+  </footer>
+
+</body>
+</html>

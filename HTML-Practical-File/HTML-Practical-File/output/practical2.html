@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="A basic blog web page built with semantic HTML5 tags.">
+  <title>Practical 2 – Blog Webpage Using Semantic HTML</title>
+</head>
+<body>
+
+  <!-- Semantic header: site title and main navigation -->
+  <header id="top">
+    <h1>Practical 2 – Blog Webpage Using Semantic HTML</h1>
+    <p>Blog by Dilpreet Singh</p>
+
+    <!-- Internal links: they jump to sections of this same web page -->
+    <nav>
+      <a href="#about">About</a> |
+      <a href="#topics">Topics</a> |
+      <a href="#steps">Steps</a> |
+      <a href="#resources">Resources</a>
+    </nav>
+  </header>
+
+  <hr>
+
+  <!-- Main content of the page -->
+  <main>
+
+    <article>
+      <h2>Getting Started with Web Development</h2>
+
+      <!-- Image with a caption -->
+      <figure>
+        <img src="images/blog-banner.svg" alt="A browser window displaying the html tag" width="400" height="160" style="max-width: 100%; height: auto;">
+        <figcaption>Every web page starts with HTML.</figcaption>
+      </figure>
+
+      <section id="about">
+        <h3>About This Blog</h3>
+        <p>
+          Welcome to my first blog page. A web page is written in
+          <strong>HTML (HyperText Markup Language)</strong>, which describes the
+          <em>structure</em> of the content. Headings, paragraphs, lists, images and
+          links are all added with HTML tags.
+        </p>
+        <p>
+          Using semantic tags such as <code>&lt;header&gt;</code>,
+          <code>&lt;main&gt;</code> and <code>&lt;footer&gt;</code> makes the page easier
+          to read, easier to maintain and better for search engines (SEO).
+        </p>
+      </section>
+
+      <section id="topics">
+        <h3>Topics Covered in This Blog</h3>
+        <!-- Unordered list: the order of the items does not matter -->
+        <ul>
+          <li>Headings and paragraphs</li>
+          <li>Ordered and unordered lists</li>
+          <li>Images and hyperlinks</li>
+          <li>Semantic HTML5 layout tags</li>
+        </ul>
+      </section>
+
+      <section id="steps">
+        <h3>Steps to Create a Web Page</h3>
+        <!-- Ordered list: the sequence of the steps matters -->
+        <ol>
+          <li>Open a text editor such as Notepad or VS Code.</li>
+          <li>Type the HTML structure of the page.</li>
+          <li>Save the file with the <code>.html</code> extension.</li>
+          <li>Open the saved file in a web browser.</li>
+        </ol>
+      </section>
+    </article>
+
+    <!-- Aside: content related to the article -->
+    <aside id="resources">
+      <h3>Useful Resources</h3>
+      <p>These are <strong>external links</strong> that open other websites in a new tab:</p>
+      <ul>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Learn_web_development" target="_blank" rel="noopener noreferrer">MDN Web Docs – Learn Web Development</a></li>
+        <li><a href="https://www.w3.org/standards/webdesign/htmlcss" target="_blank" rel="noopener noreferrer">W3C – HTML and CSS</a></li>
+      </ul>
+      <p><a href="#top">Back to top</a> (internal link)</p>
+    </aside>
+
+  </main>
+
+  <hr>
+
+  <!-- Semantic footer -->
+  <footer>
+    <p>&copy; 2026 Dilpreet Singh. All rights reserved.</p>
+  </footer>
+
+</body>
+</html>

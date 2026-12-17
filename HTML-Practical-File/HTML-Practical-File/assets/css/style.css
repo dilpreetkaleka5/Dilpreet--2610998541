@@ -1,0 +1,314 @@
+/* ==========================================================
+   Shared style sheet for the homepage and the code pages
+   ========================================================== */
+
+:root {
+  --navy: #12284c;
+  --blue: #1d4e89;
+  --sky: #2a7fb8;
+  --accent: #c0392b;
+  --bg: #eef3f9;
+  --card: #ffffff;
+  --line: #d3dce8;
+  --text: #1c2733;
+  --muted: #5b6b7d;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", Roboto, Arial, Helvetica, sans-serif;
+  background-color: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+}
+
+/* ---------- Top banner (college name + logo) ---------- */
+.site-header {
+  background: linear-gradient(135deg, var(--navy), var(--blue));
+  color: #ffffff;
+  padding: 28px 20px 70px;
+}
+
+.header-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.logo {
+  width: 72px;
+  height: 72px;
+  border-radius: 14px;
+  background: #ffffff;
+  padding: 4px;
+  flex-shrink: 0;
+}
+
+.college-name { margin: 0; font-size: 1.5rem; font-weight: 700; letter-spacing: 0.3px; }
+.college-sub  { margin: 2px 0 0; color: #bcd3ee; font-size: 0.95rem; }
+
+/* ---------- Page wrapper ---------- */
+.wrapper {
+  max-width: 1100px;
+  margin: -44px auto 0;
+  padding: 0 20px 50px;
+}
+
+.title-card {
+  background: var(--card);
+  border-radius: 12px;
+  box-shadow: 0 8px 24px rgba(18, 40, 76, 0.12);
+  padding: 28px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  border-top: 5px solid var(--sky);
+}
+
+.title-card h1 { margin: 0; font-size: 2rem; color: var(--navy); }
+.title-card p  { margin: 4px 0 0; color: var(--muted); }
+
+.student {
+  display: grid;
+  grid-template-columns: auto auto;
+  gap: 4px 16px;
+  background: #f4f8fc;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 14px 20px;
+  font-size: 1.05rem;
+}
+.student dt { color: var(--muted); font-weight: 600; }
+.student dd { margin: 0; font-weight: 700; color: var(--navy); }
+
+.section-title {
+  margin: 36px 0 16px;
+  font-size: 1.3rem;
+  color: var(--navy);
+}
+
+/* ---------- Practical cards on the homepage ---------- */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 18px;
+}
+
+.practical-card {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-left: 6px solid var(--sky);
+  border-radius: 10px;
+  padding: 18px 18px 16px;
+  text-decoration: none;
+  color: var(--text);
+  transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+}
+
+.practical-card:hover,
+.practical-card:focus-visible {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 22px rgba(18, 40, 76, 0.18);
+  border-left-color: var(--accent);
+}
+
+.practical-card .label { font-size: 1.1rem; font-weight: 700; color: var(--navy); }
+.practical-card .name  { font-size: 0.95rem; color: var(--text); min-height: 3em; }
+.practical-card .meta  { font-size: 0.82rem; color: var(--muted); }
+.practical-card .open  { margin-top: 6px; font-size: 0.9rem; font-weight: 700; color: var(--sky); }
+
+.practical-card.pdf { border-left-color: var(--accent); }
+.practical-card.pdf .open { color: var(--accent); }
+
+.site-footer {
+  background: var(--navy);
+  color: #c9d8ea;
+  text-align: center;
+  padding: 16px;
+  font-size: 0.9rem;
+}
+
+/* ==========================================================
+   Code page (practical2.html ... practical8.html)
+   ========================================================== */
+.topbar {
+  background: var(--navy);
+  color: #ffffff;
+  padding: 12px 20px;
+}
+.topbar-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.topbar .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; }
+.topbar .brand img { width: 34px; height: 34px; border-radius: 8px; background: #fff; padding: 2px; }
+.topbar .who { color: #bcd3ee; font-size: 0.9rem; }
+
+.btn {
+  display: inline-block;
+  padding: 9px 18px;
+  border-radius: 6px;
+  border: 1px solid transparent;
+  background: var(--blue);
+  color: #ffffff;
+  text-decoration: none;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  font-family: inherit;
+  transition: background-color 0.2s;
+}
+.btn:hover { background: var(--sky); }
+.btn.light { background: #ffffff; color: var(--navy); border-color: #ffffff; }
+.btn.light:hover { background: #dbe7f5; }
+.btn.outline { background: transparent; color: var(--blue); border-color: var(--blue); }
+.btn.outline:hover { background: var(--blue); color: #ffffff; }
+
+.page-head { max-width: 1100px; margin: 26px auto 0; padding: 0 20px; }
+.page-head .tag { color: var(--accent); font-weight: 700; font-size: 0.9rem; text-transform: uppercase; letter-spacing: 1px; }
+.page-head h1 { margin: 4px 0 6px; font-size: 1.8rem; color: var(--navy); }
+.page-head .lab { color: var(--muted); margin: 0; }
+
+.content { max-width: 1100px; margin: 0 auto; padding: 0 20px 50px; }
+
+.box {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 20px 22px;
+  margin-top: 22px;
+}
+.box h2 { margin: 0 0 10px; font-size: 1.15rem; color: var(--navy); }
+.box ul, .box ol { margin: 0; padding-left: 22px; }
+.box li { margin-bottom: 6px; }
+
+.actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+
+/* ---------- Code blocks ---------- */
+.code-block {
+  margin-top: 22px;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid #0a1624;
+  background: #0d1b2a;
+}
+
+.code-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  background: #16293f;
+  color: #dbe7f5;
+  padding: 9px 14px;
+  font-family: Consolas, Menlo, "Courier New", monospace;
+  font-size: 0.9rem;
+}
+.code-bar .file { font-weight: 700; }
+.code-bar .tools { display: flex; gap: 8px; }
+.code-bar button, .code-bar a {
+  background: #24415f;
+  color: #ffffff;
+  border: 0;
+  border-radius: 5px;
+  padding: 5px 12px;
+  font-size: 0.82rem;
+  font-family: inherit;
+  text-decoration: none;
+  cursor: pointer;
+}
+.code-bar button:hover, .code-bar a:hover { background: #2a7fb8; }
+
+pre.code {
+  margin: 0;
+  padding: 14px 0;
+  overflow-x: auto;
+  color: #e6edf5;
+  font-family: Consolas, Menlo, "Courier New", monospace;
+  font-size: 0.88rem;
+  line-height: 1.6;
+  tab-size: 2;
+  counter-reset: line;
+}
+
+pre.code code { display: block; min-width: max-content; }
+
+.line { display: block; padding: 0 16px 0 0; }
+.line::before {
+  counter-increment: line;
+  content: counter(line);
+  display: inline-block;
+  width: 3.2em;
+  margin-right: 14px;
+  padding-right: 10px;
+  text-align: right;
+  color: #6c819a;
+  border-right: 1px solid #263b52;
+  user-select: none;
+}
+
+/* ---------- Syntax colours ---------- */
+.tok-tag     { color: #7ec8ff; }
+.tok-attr    { color: #ffd479; }
+.tok-str     { color: #a5e08a; }
+.tok-com     { color: #7f93a9; font-style: italic; }
+.tok-doc     { color: #c3a6ff; }
+.tok-sel     { color: #ffa86b; }
+.tok-prop    { color: #7ec8ff; }
+.tok-val     { color: #e6edf5; }
+.tok-num     { color: #ff9ec2; }
+.tok-at      { color: #c3a6ff; }
+.tok-kw      { color: #ff8fa3; }
+.tok-fn      { color: #ffd479; }
+
+/* ---------- Live output preview ---------- */
+.preview-frame {
+  width: 100%;
+  height: 560px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #ffffff;
+  margin-top: 12px;
+}
+
+.note { color: var(--muted); font-size: 0.9rem; margin: 8px 0 0; }
+
+.steps-code {
+  background: #0d1b2a;
+  color: #e6edf5;
+  border-radius: 8px;
+  padding: 12px 16px;
+  font-family: Consolas, Menlo, "Courier New", monospace;
+  font-size: 0.88rem;
+  overflow-x: auto;
+  margin: 8px 0 14px;
+}
+
+/* ---------- Mobile ---------- */
+@media (max-width: 640px) {
+  .header-inner { flex-direction: column; text-align: center; }
+  .college-name { font-size: 1.25rem; }
+  .title-card { flex-direction: column; align-items: flex-start; padding: 20px; }
+  .title-card h1 { font-size: 1.55rem; }
+  .student { width: 100%; }
+  .page-head h1 { font-size: 1.4rem; }
+  .preview-frame { height: 420px; }
+  pre.code { font-size: 0.8rem; }
+  .line::before { width: 2.6em; margin-right: 10px; }
+}

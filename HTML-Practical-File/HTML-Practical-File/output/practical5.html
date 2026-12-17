@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Practical 5 – CSS Text Formatting, Box Model and CSS Units</title>
+
+  <style>
+    /* Root font size: 1rem = 16px everywhere on this page */
+    html { font-size: 16px; }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background-color: #eef3f9;
+      color: #222;
+      margin: 0;
+      padding: 20px;
+      line-height: 1.5;
+    }
+
+    .page { max-width: 960px; margin: 0 auto; }
+
+    h1 {
+      background-color: #12284c;
+      color: #ffffff;
+      padding: 18px 20px;
+      margin: 0 0 24px;
+      border-radius: 8px;
+      font-size: 1.7rem;
+    }
+
+    h2 {
+      color: #12284c;
+      border-bottom: 3px solid #2a7fb8;
+      padding-bottom: 6px;
+      margin-top: 40px;
+    }
+
+    .panel {
+      background-color: #ffffff;
+      border: 1px solid #b8c4d4;
+      border-radius: 8px;
+      padding: 20px;
+      margin: 16px 0;
+    }
+
+    .caption { font-size: 0.9rem; color: #555; margin: 4px 0 0; }
+    code { background: #e6ecf4; padding: 1px 5px; border-radius: 3px; }
+
+    /* ======================================================
+       PART 1 : TEXT FORMATTING
+       ====================================================== */
+    .text-demo p { margin: 8px 0; }
+    .t-font        { font-family: "Times New Roman", serif; font-size: 20px; }
+    .t-bold        { font-weight: bold; }
+    .t-italic      { font-style: italic; }
+    .t-underline   { text-decoration: underline; }
+    .t-through     { text-decoration: line-through; }
+    .t-upper       { text-transform: uppercase; }
+    .t-spacing     { letter-spacing: 4px; word-spacing: 10px; }
+    .t-shadow      { text-shadow: 2px 2px 4px #8fa1b8; font-size: 1.6rem; font-weight: bold; }
+    .t-center      { text-align: center; }
+    .t-right       { text-align: right; }
+    .t-justify     { text-align: justify; line-height: 1.8; }
+    .t-color       { color: #c0392b; }
+
+    /* ======================================================
+       PART 2 : BACKGROUND, BORDER, PADDING, MARGIN
+       ====================================================== */
+    .style-row { display: flex; flex-wrap: wrap; gap: 16px; }
+
+    .style-box { width: 200px; font-size: 0.95rem; }
+
+    .bg-solid    { background-color: #cfe8ff; border: 3px solid #1d4e89;           padding: 10px; margin: 0; }
+    .bg-gradient { background: linear-gradient(135deg, #12284c, #2a7fb8); color: #fff;
+                   border: 4px dashed #f2b84b;                                      padding: 20px; margin: 0; }
+    .bg-rounded  { background-color: #e8f5ee; border: 2px solid #2e8b57; border-radius: 20px;
+                   padding: 10px 30px; margin: 0; }
+    .bg-sides    { background-color: #fff3b0;
+                   border-top: 6px solid #c0392b; border-right: 2px dotted #333;
+                   border-bottom: 6px double #1d4e89; border-left: 2px solid #333;
+                   padding: 5px 15px 25px 15px; margin: 0; }
+
+    /* ======================================================
+       PART 3 : THE CSS BOX MODEL
+       ====================================================== */
+    .margin-area {
+      background-color: #ffd9b3;           /* orange = margin */
+      padding: 20px;                        /* the margin of the box is drawn as padding of this wrapper */
+      display: inline-block;
+    }
+
+    .box-model {
+      width: 200px;                         /* CONTENT width   */
+      height: 80px;                         /* CONTENT height  */
+      padding: 20px;                        /* PADDING         */
+      border: 10px solid #1d4e89;           /* BORDER          */
+      background-color: #b6f0c4;            /* green = padding + content */
+      background-clip: padding-box;
+      margin: 0;
+      text-align: center;
+      font-weight: bold;
+    }
+
+    .box-compare { display: flex; flex-wrap: wrap; gap: 24px; }
+
+    .cb, .bb {
+      width: 250px;
+      padding: 25px;
+      border: 5px solid #12284c;
+      margin: 0;
+      background-color: #cfe8ff;
+      background-clip: content-box;
+    }
+    .cb { box-sizing: content-box; }       /* width = content only      */
+    .bb { box-sizing: border-box; }        /* width = content+padding+border */
+
+    /* ======================================================
+       PART 4 : CSS UNITS  (px, em, rem, %)
+       ====================================================== */
+    .unit-parent {
+      font-size: 20px;                      /* the parent font-size is 20px */
+      width: 80%;                           /* 80% of the width of .panel   */
+      background-color: #e6ecf4;
+      padding: 12px;
+      border: 2px solid #5b7089;
+    }
+
+    .unit-child { margin: 8px 0; background-color: #ffffff; border: 1px solid #5b7089; padding: 4px 8px; }
+
+    .u-px  { font-size: 24px; }             /* absolute: always 24px                    */
+    .u-em  { font-size: 2em; }              /* relative to the PARENT: 2 x 20px = 40px  */
+    .u-rem { font-size: 2rem; }             /* relative to the ROOT:   2 x 16px = 32px  */
+    .u-pct { font-size: 150%; }             /* relative to the PARENT: 150% of 20px = 30px */
+
+    .w-50   { width: 50%; }                 /* half of the parent's width               */
+    .w-200  { width: 200px; }               /* fixed width                              */
+    .w-15em { width: 15em; }                /* 15 x 20px (parent font-size) = 300px     */
+
+    .bar { background-color: #2a7fb8; color: #fff; height: 28px; line-height: 28px; padding-left: 8px; margin: 6px 0; white-space: nowrap; overflow: hidden; max-width: 100%; box-sizing: border-box; }
+  </style>
+</head>
+<body>
+  <div class="page">
+
+    <h1>Practical 5 – CSS Text Formatting, Box Model and CSS Units</h1>
+
+    <!-- ================= PART 1 ================= -->
+    <h2>1. Text Formatting</h2>
+    <div class="panel text-demo">
+      <p class="t-font">Font family and size: Times New Roman, 20px</p>
+      <p class="t-bold">Bold text using font-weight</p>
+      <p class="t-italic">Italic text using font-style</p>
+      <p class="t-underline">Underlined text using text-decoration</p>
+      <p class="t-through">Strike-through text using text-decoration</p>
+      <p class="t-upper">uppercase text using text-transform</p>
+      <p class="t-spacing">Letter and word spacing</p>
+      <p class="t-shadow">Text with a shadow</p>
+      <p class="t-color">Coloured text using the color property</p>
+      <p class="t-center">Centre-aligned text</p>
+      <p class="t-right">Right-aligned text</p>
+      <p class="t-justify">
+        Justified text: CSS lets us control how text looks and where it sits on the page. This
+        long paragraph is justified, so the text stretches to fill the full width of the line
+        and both edges stay straight, just like in a printed newspaper column.
+      </p>
+    </div>
+
+    <!-- ================= PART 2 ================= -->
+    <h2>2. Background Colours, Borders, Padding and Margins</h2>
+    <div class="panel">
+      <div class="style-row">
+        <div class="style-box bg-solid">Solid background, 3px solid border, 10px padding</div>
+        <div class="style-box bg-gradient">Gradient background, 4px dashed border, 20px padding</div>
+        <div class="style-box bg-rounded">Rounded border (20px radius), 30px side padding</div>
+        <div class="style-box bg-sides">Different border on each side and different padding on each side</div>
+      </div>
+    </div>
+
+    <!-- ================= PART 3 ================= -->
+    <h2>3. The CSS Box Model</h2>
+    <div class="panel">
+      <p>Every element is a box made of <strong>content</strong>, <strong>padding</strong>, <strong>border</strong> and <strong>margin</strong>.</p>
+
+      <div class="margin-area">
+        <div class="box-model" id="model-box">
+          CONTENT<br>200px &times; 80px
+        </div>
+      </div>
+      <p class="caption">
+        Orange = margin (20px) &nbsp;|&nbsp; Blue frame = border (10px) &nbsp;|&nbsp; Green = padding (20px) + content (200px &times; 80px).
+      </p>
+      <p id="model-result"></p>
+
+      <h3>box-sizing: content-box and border-box</h3>
+      <p>Both boxes below have <code>width: 250px</code>, <code>padding: 25px</code> and <code>border: 5px</code>. Only <code>box-sizing</code> is different.</p>
+      <div class="box-compare">
+        <div>
+          <div class="cb" id="cb-box">content-box</div>
+          <p class="caption" id="cb-result"></p>
+        </div>
+        <div>
+          <div class="bb" id="bb-box">border-box</div>
+          <p class="caption" id="bb-result"></p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= PART 4 ================= -->
+    <h2>4. CSS Units: px, em, rem and %</h2>
+    <div class="panel">
+      <p>Parent box: <code>font-size: 20px</code>, <code>width: 80%</code>. Root font size: <code>16px</code>.</p>
+
+      <div class="unit-parent">
+        Parent text (20px)
+        <div class="unit-child u-px"  id="u-px">24px  &ndash; absolute unit</div>
+        <div class="unit-child u-em"  id="u-em">2em   &ndash; relative to the parent font size</div>
+        <div class="unit-child u-rem" id="u-rem">2rem &ndash; relative to the root font size</div>
+        <div class="unit-child u-pct" id="u-pct">150% &ndash; relative to the parent font size</div>
+      </div>
+      <p id="unit-result" class="caption"></p>
+
+      <h3>Width units</h3>
+      <div class="unit-parent" id="width-parent">
+        <div class="bar w-50"   id="w-50">width: 50%</div>
+        <div class="bar w-200"  id="w-200">width: 200px</div>
+        <div class="bar w-15em" id="w-15em">width: 15em</div>
+      </div>
+      <p class="caption">Resize the browser window: the <strong>%</strong> bar changes with the window, while the <strong>px</strong> and <strong>em</strong> bars stay fixed.</p>
+      <p id="width-result" class="caption"></p>
+    </div>
+
+  </div>
+
+  <script>
+    // Display the real (computed) sizes so the effect of each unit can be observed.
+    function px(element, property) {
+      return getComputedStyle(element)[property];
+    }
+
+    function showMeasurements() {
+      // Box model
+      var model = document.getElementById("model-box");
+      document.getElementById("model-result").textContent =
+        "Total space used = content 200 + padding 2x20 + border 2x10 + margin 2x20 = " +
+        (200 + 40 + 20 + 40) + "px wide. Rendered border-box width: " + model.offsetWidth + "px.";
+
+      // content-box vs border-box
+      var cb = document.getElementById("cb-box");
+      var bb = document.getElementById("bb-box");
+      document.getElementById("cb-result").textContent =
+        "Rendered width = " + cb.offsetWidth + "px (250 + 2x25 + 2x5)";
+      document.getElementById("bb-result").textContent =
+        "Rendered width = " + bb.offsetWidth + "px (padding and border are inside 250px)";
+
+      // Font-size units
+      document.getElementById("unit-result").textContent =
+        "Computed font sizes -> px: " + px(document.getElementById("u-px"), "fontSize") +
+        ", em: " + px(document.getElementById("u-em"), "fontSize") +
+        ", rem: " + px(document.getElementById("u-rem"), "fontSize") +
+        ", %: " + px(document.getElementById("u-pct"), "fontSize");
+
+      // Width units
+      document.getElementById("width-result").textContent =
+        "Computed widths -> 50%: " + px(document.getElementById("w-50"), "width") +
+        ", 200px: " + px(document.getElementById("w-200"), "width") +
+        ", 15em: " + px(document.getElementById("w-15em"), "width");
+    }
+
+    showMeasurements();
+    window.addEventListener("resize", showMeasurements);
+  </script>
+</body>
+</html>
